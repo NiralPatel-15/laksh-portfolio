@@ -80,39 +80,56 @@ const Contact = () => {
     }
 
     // 4. Message length validation.
-    if (message.length < 20) {
+    if (message.length < 30) {
       setFeedback({
         type: "error",
-        message: "Please write a message with at least 20 characters.",
+        message: "Please write at least 30 characters describing your project.",
       });
       return;
     }
 
-    if (message.length > 5000) {
+    if (message.length > 2000) {
       setFeedback({
         type: "error",
-        message: "Your message cannot exceed 5000 characters.",
+        message: "Your message cannot exceed 2000 characters.",
       });
       return;
     }
 
-    // 5. Message content validation.
-    const letterCount = (message.match(LETTER_REGEX) || []).length;
+    // 5. Basic message-quality checks.
+    // These reject short keyboard-smash messages such as "nkin..."
+    // but cannot prove that a message is genuinely meaningful.
+    const words = message.match(/[\p{L}\p{N}]+/gu) || [];
+    const letters = message.match(LETTER_REGEX) || [];
+    const letterCount = letters.length;
+    const vowelCount = (message.match(/[aeiouy]/gi) || []).length;
+    const uniqueLetters = new Set(
+      letters.map((letter) => letter.toLowerCase()),
+    );
 
-    if (letterCount < 5) {
+    if (words.length < 3 || letterCount < 20) {
       setFeedback({
         type: "error",
         message:
-          "Please enter a meaningful message using words, not only numbers or symbols.",
+          "Please describe your project in at least 3 words and 20 letters.",
       });
       return;
     }
 
-    // Reject messages made from one repeated character.
-    if (/^(.)\1+$/u.test(message.replace(/\s/g, ""))) {
+    if (vowelCount < 4 || vowelCount / Math.max(letterCount, 1) < 0.15) {
       setFeedback({
         type: "error",
-        message: "Please enter a meaningful project message.",
+        message:
+          "Your message doesn't look like a readable sentence. Please describe what you need.",
+      });
+      return;
+    }
+
+    if (uniqueLetters.size < 5 || /(.)\1{3,}/iu.test(message)) {
+      setFeedback({
+        type: "error",
+        message:
+          "Please enter a genuine project message, not repeated characters.",
       });
       return;
     }
