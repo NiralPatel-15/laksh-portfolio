@@ -1,0 +1,37 @@
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-2 {
+  margin-top: 20px;
+}
+
+.mt-4 {
+  margin-top: 40px;
+}
+
+.mt-6 {
+  margin-top: 60px;
+}
+
+.rounded-xl {
+  border-radius: 24px;
+}
+
+.shadow-lg {
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.2),
+    0 0 80px rgba(124,58,237,0.08);
+}
