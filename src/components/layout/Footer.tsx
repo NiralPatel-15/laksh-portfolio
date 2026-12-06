@@ -26,6 +26,7 @@ const Footer = () => {
           Designed & Developed by Niral Patel
         </a>
       </div>
+      
 
       <button type="button" className="footer-back" onClick={scrollToTop}>
         Back to Top ↑
