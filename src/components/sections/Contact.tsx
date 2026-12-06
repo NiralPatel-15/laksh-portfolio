@@ -9,6 +9,16 @@ type Feedback = {
   message: string;
 };
 
+// Name: letters with spaces, hyphens and apostrophes allowed.
+const NAME_REGEX = /^\p{L}+(?:[ '\u2019-]\p{L}+)*$/u;
+
+// Standard email format with a dotted domain.
+const EMAIL_REGEX =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+
+// Count actual letters in a message.
+const LETTER_REGEX = /\p{L}/gu;
+
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -22,11 +32,18 @@ const Contact = () => {
     const formData = new FormData(form);
 
     const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
+    const email = String(formData.get("email") || "")
+      .trim()
+      .toLowerCase();
     const projectType = String(formData.get("project_type") || "").trim();
     const budget = String(formData.get("budget") || "").trim();
-    const message = String(formData.get("message") || "").trim();
 
+    // Normalize multiple spaces and line breaks in the message.
+    const message = String(formData.get("message") || "")
+      .trim()
+      .replace(/\s+/g, " ");
+
+    // 1. Required fields.
     if (!name || !email || !projectType || !budget || !message) {
       setFeedback({
         type: "error",
@@ -35,10 +52,67 @@ const Contact = () => {
       return;
     }
 
-    if (message.length < 10) {
+    // 2. Name validation.
+    if (name.length < 2 || name.length > 100) {
       setFeedback({
         type: "error",
-        message: "Please enter a message with at least 10 characters.",
+        message: "Name must contain between 2 and 100 characters.",
+      });
+      return;
+    }
+
+    if (!NAME_REGEX.test(name)) {
+      setFeedback({
+        type: "error",
+        message:
+          "Please enter a valid name using letters only. Numbers and special characters are not allowed.",
+      });
+      return;
+    }
+
+    // 3. Email validation.
+    if (email.length > 254 || !EMAIL_REGEX.test(email)) {
+      setFeedback({
+        type: "error",
+        message: "Please enter a valid email address, such as name@gmail.com.",
+      });
+      return;
+    }
+
+    // 4. Message length validation.
+    if (message.length < 20) {
+      setFeedback({
+        type: "error",
+        message: "Please write a message with at least 20 characters.",
+      });
+      return;
+    }
+
+    if (message.length > 5000) {
+      setFeedback({
+        type: "error",
+        message: "Your message cannot exceed 5000 characters.",
+      });
+      return;
+    }
+
+    // 5. Message content validation.
+    const letterCount = (message.match(LETTER_REGEX) || []).length;
+
+    if (letterCount < 5) {
+      setFeedback({
+        type: "error",
+        message:
+          "Please enter a meaningful message using words, not only numbers or symbols.",
+      });
+      return;
+    }
+
+    // Reject messages made from one repeated character.
+    if (/^(.)\1+$/u.test(message.replace(/\s/g, ""))) {
+      setFeedback({
+        type: "error",
+        message: "Please enter a meaningful project message.",
       });
       return;
     }
@@ -46,8 +120,8 @@ const Contact = () => {
     setIsSubmitting(true);
     setFeedback(null);
 
-    // 1. Save the message in Supabase first.
     try {
+      // 6. Save the message in Supabase.
       const supabase = createClient();
 
       const { error: databaseError } = await supabase
@@ -65,6 +139,7 @@ const Contact = () => {
 
       if (databaseError) {
         console.error("Supabase contact submission error:", databaseError);
+
         setFeedback({
           type: "error",
           message:
@@ -73,10 +148,10 @@ const Contact = () => {
         return;
       }
 
-      // The message is now safely stored.
+      // Message has been saved successfully.
       form.reset();
 
-      // 2. Send the admin notification using EmailJS.
+      // 7. Send admin notification using EmailJS.
       const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
       const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
       const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
@@ -87,7 +162,7 @@ const Contact = () => {
         setFeedback({
           type: "warning",
           message:
-            "Your message was saved successfully, but the email notification is not configured. Please contact us again if you need an urgent response.",
+            "Your message was saved successfully, but the email notification is not configured. Laksh can still view your message in the admin dashboard.",
         });
         return;
       }
@@ -210,6 +285,7 @@ const Contact = () => {
                   className="form-input"
                   placeholder="Your name"
                   autoComplete="name"
+                  minLength={2}
                   maxLength={100}
                   required
                   disabled={isSubmitting}
@@ -293,7 +369,7 @@ const Contact = () => {
                 name="message"
                 className="form-textarea"
                 placeholder="Tell me about your project..."
-                minLength={10}
+                minLength={20}
                 maxLength={5000}
                 required
                 disabled={isSubmitting}
