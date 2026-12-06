@@ -1,0 +1,25 @@
+@media (max-width: 1024px) {
+  section {
+    padding: 90px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 92%;
+  }
+
+  .section-title {
+    font-size: 2.3rem;
+  }
+
+  section {
+    padding: 70px 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .section-title {
+    font-size: 2rem;
+  }
+}

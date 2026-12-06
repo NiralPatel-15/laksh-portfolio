@@ -1,0 +1,402 @@
+
+.testimonialsSection {
+  position: relative;
+  padding: 75px 0 85px;
+  background: var(--grey);
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Section Label */
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+
+  color: var(--red);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.sectionLabel span {
+  width: 28px;
+  height: 2px;
+  background: var(--red);
+}
+
+/* Heading */
+
+.headingRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 38px;
+}
+
+.heading {
+  margin: 0;
+
+  color: var(--black);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(48px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -1px;
+}
+
+.heading span {
+  color: var(--red);
+}
+
+.subheading {
+  margin: 17px 0 0;
+
+  color: #858585;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Review Count */
+
+.count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding-bottom: 5px;
+}
+
+.count strong {
+  color: var(--red);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.count span {
+  color: #888;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Cards Grid */
+
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Individual Card */
+
+.testimonialCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 300px;
+  padding: 28px;
+
+  overflow: hidden;
+
+  background: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-top: 3px solid var(--red);
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.025);
+
+  animation: cardReveal 0.65s ease both;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.testimonialCard:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.09);
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card Top */
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.quoteWrapper {
+  display: flex;
+  align-items: center;
+  color: var(--red);
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #e5a400;
+}
+
+/* Review Message */
+
+.message {
+  position: relative;
+  z-index: 1;
+
+  flex: 1;
+  margin: 0 0 28px;
+
+  color: #555;
+
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.85;
+
+  overflow-wrap: anywhere;
+}
+
+/* Client Details */
+
+.clientInfo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding-top: 19px;
+  border-top: 1px solid #ededed;
+}
+
+.avatar {
+  position: relative;
+  display: flex;
+  flex: 0 0 50px;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+
+  overflow: hidden;
+  border-radius: 50%;
+
+  background: var(--black);
+  color: var(--white);
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 21px;
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.avatar span {
+  position: relative;
+  z-index: 1;
+}
+
+.clientDetails {
+  min-width: 0;
+}
+
+.clientDetails h3 {
+  margin: 0;
+
+  color: var(--black);
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  overflow-wrap: anywhere;
+}
+
+.clientDetails p {
+  margin: 5px 0 0;
+
+  color: #888;
+
+  font-family: "Barlow", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* Card Number */
+
+.cardNumber {
+  position: absolute;
+  top: 75px;
+  right: 22px;
+
+  color: rgba(255, 0, 0, 0.055);
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 65px;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+/* Loading, Error and Empty State */
+
+.stateMessage,
+.errorMessage,
+.emptyState {
+  padding: 40px 20px;
+  text-align: center;
+  font-family: "Barlow", sans-serif;
+}
+
+.stateMessage {
+  color: #777;
+}
+
+.errorMessage {
+  color: var(--red);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 210px;
+
+  background: var(--white);
+  border: 1px dashed #ccc;
+
+  color: #888;
+}
+
+.emptyState h3 {
+  margin: 14px 0 8px;
+
+  color: var(--black);
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.emptyState p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .testimonialsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .testimonialCard {
+    min-height: 280px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .testimonialsSection {
+    padding: 65px 0;
+  }
+
+  .headingRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .heading {
+    font-size: 55px;
+  }
+
+  .count {
+    align-items: flex-start;
+  }
+
+  .count strong {
+    font-size: 32px;
+  }
+
+  .testimonialsGrid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .testimonialCard {
+    min-height: 260px;
+    padding: 24px;
+  }
+
+  .message {
+    font-size: 14px;
+  }
+
+  .cardNumber {
+    top: 70px;
+    right: 20px;
+    font-size: 55px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonialCard {
+    animation: none;
+    transition: none;
+  }
+
+  .testimonialCard:hover {
+    transform: none;
+  }
+}

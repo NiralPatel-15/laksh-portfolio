@@ -1,0 +1,1001 @@
+/* ==========================================
+   ADMIN UI DESIGN SYSTEM
+   Apple + Framer + Notion Inspired
+   ========================================== */
+
+:root {
+  --ui-red: #ff0000;
+  --ui-red-hover: #e30000;
+
+  --ui-black: #282828;
+  --ui-white: #fafafa;
+
+  --ui-gray-50: #ffffff;
+  --ui-gray-100: #f8f8f8;
+  --ui-gray-200: #eeeeee;
+  --ui-gray-300: #dddddd;
+  --ui-gray-400: #bdbdbd;
+  --ui-gray-500: #999999;
+  --ui-gray-600: #666666;
+  --ui-gray-700: #444444;
+  --ui-gray-800: #333333;
+  --ui-gray-900: #202020;
+
+  --ui-success: #0ea55b;
+  --ui-warning: #f59e0b;
+  --ui-error: #ef4444;
+  --ui-info: #2563eb;
+
+  --ui-radius-xs: 8px;
+  --ui-radius-sm: 10px;
+  --ui-radius-md: 14px;
+  --ui-radius-lg: 18px;
+  --ui-radius-xl: 22px;
+  --ui-radius-pill: 999px;
+
+  --ui-shadow-xs:
+    0 2px 4px rgba(0, 0, 0, 0.03);
+
+  --ui-shadow-sm:
+    0 6px 14px rgba(0, 0, 0, 0.05);
+
+  --ui-shadow-md:
+    0 12px 30px rgba(0, 0, 0, 0.08);
+
+  --ui-shadow-lg:
+    0 18px 40px rgba(0, 0, 0, 0.12);
+
+  --ui-transition-fast: 160ms ease;
+  --ui-transition: 220ms ease;
+  --ui-transition-slow: 350ms ease;
+
+  --ui-input-height: 56px;
+  --ui-input-padding: 0 18px;
+}
+
+/* ==========================================
+   Form Layout
+   ========================================== */
+
+.ui-form {
+  width: 100%;
+}
+
+.ui-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.ui-form-row {
+  display: flex;
+  gap: 18px;
+  width: 100%;
+}
+
+.ui-form-row > * {
+  flex: 1;
+}
+
+/* ==========================================
+   Labels
+   ========================================== */
+
+.ui-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--ui-black);
+
+  letter-spacing: 0.01em;
+}
+
+.ui-label svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ui-required {
+  color: var(--ui-red);
+}
+
+/* ==========================================
+   Field Wrapper
+   ========================================== */
+
+.ui-field {
+  position: relative;
+  width: 100%;
+}
+
+.ui-field-icon-left,
+.ui-field-icon-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--ui-gray-500);
+
+  transition: color var(--ui-transition);
+  pointer-events: none;
+}
+
+.ui-field-icon-left {
+  left: 18px;
+}
+
+.ui-field-icon-right {
+  right: 18px;
+}
+
+.ui-field-icon-left svg,
+.ui-field-icon-right svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ==========================================
+   Base Input
+   ========================================== */
+
+.ui-input,
+.ui-textarea,
+.ui-select {
+  width: 100%;
+
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 500;
+
+  color: var(--ui-black);
+
+  background: #ffffff;
+
+  border: 1px solid var(--ui-gray-300);
+  border-radius: var(--ui-radius-md);
+
+  outline: none;
+
+  transition:
+    border-color var(--ui-transition),
+    background var(--ui-transition),
+    box-shadow var(--ui-transition),
+    transform var(--ui-transition);
+
+  box-sizing: border-box;
+}
+
+.ui-input,
+.ui-select {
+  height: var(--ui-input-height);
+  padding: var(--ui-input-padding);
+}
+
+.ui-textarea {
+  min-height: 140px;
+  padding: 16px 18px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   Placeholder
+   ========================================== */
+
+.ui-input::placeholder,
+.ui-textarea::placeholder {
+  color: var(--ui-gray-500);
+  opacity: 1;
+}
+
+/* ==========================================
+   Icon Input
+   ========================================== */
+
+.ui-input.has-left-icon {
+  padding-left: 52px;
+}
+
+.ui-input.has-right-icon {
+  padding-right: 52px;
+}
+
+.ui-textarea.has-left-icon {
+  padding-left: 52px;
+}
+
+/* ==========================================
+   Hover
+   ========================================== */
+
+.ui-input:hover,
+.ui-select:hover,
+.ui-textarea:hover {
+  border-color: #c6c6c6;
+}
+
+/* ==========================================
+   Focus
+   ========================================== */
+
+.ui-input:focus,
+.ui-select:focus,
+.ui-textarea:focus {
+  border-color: var(--ui-red);
+
+  box-shadow:
+    0 0 0 4px rgba(255, 0, 0, 0.08);
+
+  background: #ffffff;
+}
+
+.ui-field:focus-within .ui-field-icon-left,
+.ui-field:focus-within .ui-field-icon-right {
+  color: var(--ui-red);
+}
+
+/* ==========================================
+   Disabled
+   ========================================== */
+
+.ui-input:disabled,
+.ui-select:disabled,
+.ui-textarea:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.7;
+
+  background: #f2f2f2;
+
+  color: var(--ui-gray-500);
+}
+
+/* ==========================================
+   Readonly
+   ========================================== */
+
+.ui-input[readonly],
+.ui-textarea[readonly] {
+  background: #f7f7f7;
+}
+
+/* ==========================================
+   Sizes
+   ========================================== */
+
+.ui-input-sm {
+  height: 46px;
+  font-size: 0.9rem;
+}
+
+.ui-input-lg {
+  height: 64px;
+  font-size: 1rem;
+}
+
+/* ==========================================
+   Full Width
+   ========================================== */
+
+.ui-full-width {
+  width: 100%;
+}
+
+/* ==========================================
+   PASSWORD TOGGLE BUTTON
+   ========================================== */
+
+.ui-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+
+  transform: translateY(-50%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: var(--ui-gray-500);
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    background var(--ui-transition-fast),
+    color var(--ui-transition-fast),
+    transform var(--ui-transition-fast);
+}
+
+.ui-password-toggle:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--ui-black);
+}
+
+.ui-password-toggle:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.ui-password-toggle:focus-visible {
+  outline: 2px solid rgba(255, 0, 0, 0.15);
+  outline-offset: 2px;
+}
+
+.ui-password-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ==========================================
+   INPUT STATES
+   ========================================== */
+
+.ui-input-error,
+.ui-textarea-error,
+.ui-select-error {
+  border-color: var(--ui-error);
+}
+
+.ui-input-error:focus,
+.ui-textarea-error:focus,
+.ui-select-error:focus {
+  border-color: var(--ui-error);
+
+  box-shadow:
+    0 0 0 4px rgba(239, 68, 68, 0.12);
+}
+
+.ui-input-success,
+.ui-textarea-success,
+.ui-select-success {
+  border-color: var(--ui-success);
+}
+
+.ui-input-success:focus,
+.ui-textarea-success:focus,
+.ui-select-success:focus {
+  border-color: var(--ui-success);
+
+  box-shadow:
+    0 0 0 4px rgba(14, 165, 91, 0.12);
+}
+
+/* ==========================================
+   HELPER TEXT
+   ========================================== */
+
+.ui-helper-text {
+  margin-top: 6px;
+
+  font-size: 0.84rem;
+  line-height: 1.45;
+
+  color: var(--ui-gray-600);
+}
+
+.ui-helper-text strong {
+  color: var(--ui-black);
+}
+
+/* ==========================================
+   ERROR MESSAGE
+   ========================================== */
+
+.ui-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  margin-top: 8px;
+
+  color: var(--ui-error);
+
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.ui-error svg {
+  flex-shrink: 0;
+
+  width: 16px;
+  height: 16px;
+
+  margin-top: 2px;
+}
+
+/* ==========================================
+   SUCCESS MESSAGE
+   ========================================== */
+
+.ui-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  margin-top: 8px;
+
+  color: var(--ui-success);
+
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.ui-success svg {
+  flex-shrink: 0;
+
+  width: 16px;
+  height: 16px;
+
+  margin-top: 2px;
+}
+
+/* ==========================================
+   CHARACTER COUNTER
+   ========================================== */
+
+.ui-character-count {
+  margin-top: 8px;
+
+  text-align: right;
+
+  font-size: 0.78rem;
+  font-weight: 500;
+
+  color: var(--ui-gray-500);
+}
+
+.ui-character-count.warning {
+  color: var(--ui-warning);
+}
+
+.ui-character-count.error {
+  color: var(--ui-error);
+}
+
+/* ==========================================
+   CHECKBOX
+   ========================================== */
+
+.ui-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ui-checkbox-wrapper {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  cursor: pointer;
+
+  user-select: none;
+}
+
+.ui-checkbox-input {
+  position: absolute;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ui-checkbox {
+  position: relative;
+
+  flex-shrink: 0;
+
+  width: 22px;
+  height: 22px;
+
+  border: 1.5px solid var(--ui-gray-400);
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  transition:
+    background var(--ui-transition),
+    border-color var(--ui-transition),
+    transform var(--ui-transition),
+    box-shadow var(--ui-transition);
+}
+
+.ui-checkbox::after {
+  content: "";
+
+  position: absolute;
+
+  top: 2px;
+  left: 6px;
+
+  width: 6px;
+  height: 12px;
+
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+
+  transform: rotate(45deg) scale(0);
+
+  transition: transform 180ms ease;
+}
+
+.ui-checkbox-wrapper:hover .ui-checkbox {
+  border-color: var(--ui-red);
+}
+
+.ui-checkbox-input:checked + .ui-checkbox {
+  background: var(--ui-red);
+  border-color: var(--ui-red);
+}
+
+.ui-checkbox-input:checked + .ui-checkbox::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.ui-checkbox-input:focus-visible + .ui-checkbox {
+  box-shadow:
+    0 0 0 4px rgba(255, 0, 0, 0.10);
+}
+
+.ui-checkbox-input:disabled + .ui-checkbox {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-checkbox-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  color: var(--ui-black);
+
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.ui-checkbox-description {
+  font-size: 0.82rem;
+  color: var(--ui-gray-600);
+}
+
+/* ==========================================
+   DIVIDER
+   ========================================== */
+
+.ui-divider {
+  width: 100%;
+  height: 1px;
+
+  background: var(--ui-gray-200);
+
+  margin: 24px 0;
+}
+
+/* ==========================================
+   FORM FOOTER
+   ========================================== */
+
+.ui-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-top: 28px;
+}
+
+.ui-form-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ui-form-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==========================================
+   SELECT
+   ========================================== */
+
+.ui-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  cursor: pointer;
+
+  padding-right: 48px;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ui-gray-500) 50%),
+    linear-gradient(135deg, var(--ui-gray-500) 50%, transparent 50%);
+
+  background-position:
+    calc(100% - 22px) calc(50% - 3px),
+    calc(100% - 16px) calc(50% - 3px);
+
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.ui-select:focus {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ui-red) 50%),
+    linear-gradient(135deg, var(--ui-red) 50%, transparent 50%);
+}
+
+/* ==========================================
+   SPINNER
+   ========================================== */
+
+.ui-spinner {
+  width: 18px;
+  height: 18px;
+
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+
+  animation: uiSpin 0.8s linear infinite;
+}
+
+.ui-spinner-dark {
+  border-color: rgba(0, 0, 0, 0.12);
+  border-top-color: var(--ui-black);
+}
+
+@keyframes uiSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   SKELETON
+   ========================================== */
+
+.ui-skeleton {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: var(--ui-radius-md);
+
+  background: #ededed;
+}
+
+.ui-skeleton::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  transform: translateX(-100%);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.65),
+      transparent
+    );
+
+  animation: uiSkeleton 1.4s infinite;
+}
+
+@keyframes uiSkeleton {
+
+  100% {
+    transform: translateX(100%);
+  }
+
+}
+
+/* ==========================================
+   BADGE
+   ========================================== */
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 28px;
+
+  padding: 0 12px;
+
+  border-radius: var(--ui-radius-pill);
+
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  background: #f4f4f4;
+  color: var(--ui-black);
+}
+
+.ui-badge-red {
+  background: rgba(255,0,0,.08);
+  color: var(--ui-red);
+}
+
+.ui-badge-success {
+  background: rgba(14,165,91,.08);
+  color: var(--ui-success);
+}
+
+.ui-badge-warning {
+  background: rgba(245,158,11,.10);
+  color: var(--ui-warning);
+}
+
+/* ==========================================
+   FORM SECTION
+   ========================================== */
+
+.ui-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ui-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ui-black);
+}
+
+.ui-section-description {
+  color: var(--ui-gray-600);
+  line-height: 1.6;
+}
+
+/* ==========================================
+   AUTOFILL
+   ========================================== */
+
+.ui-input:-webkit-autofill,
+.ui-input:-webkit-autofill:hover,
+.ui-input:-webkit-autofill:focus,
+.ui-input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--ui-black);
+
+  transition:
+    background-color 9999s ease-in-out 0s;
+
+  -webkit-box-shadow:
+    0 0 0 1000px white inset;
+}
+
+/* ==========================================
+   FOCUS RING
+   ========================================== */
+
+.ui-focus-ring:focus-visible {
+  outline: 2px solid rgba(255,0,0,.18);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   UTILITIES
+   ========================================== */
+
+.ui-hidden {
+  display: none !important;
+}
+
+.ui-block {
+  display: block;
+}
+
+.ui-inline {
+  display: inline;
+}
+
+.ui-inline-flex {
+  display: inline-flex;
+}
+
+.ui-flex {
+  display: flex;
+}
+
+.ui-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui-space-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ui-gap-4 {
+  gap: 4px;
+}
+
+.ui-gap-8 {
+  gap: 8px;
+}
+
+.ui-gap-12 {
+  gap: 12px;
+}
+
+.ui-gap-16 {
+  gap: 16px;
+}
+
+.ui-gap-20 {
+  gap: 20px;
+}
+
+.ui-gap-24 {
+  gap: 24px;
+}
+
+.ui-mt-8 {
+  margin-top: 8px;
+}
+
+.ui-mt-12 {
+  margin-top: 12px;
+}
+
+.ui-mt-16 {
+  margin-top: 16px;
+}
+
+.ui-mt-24 {
+  margin-top: 24px;
+}
+
+.ui-mb-8 {
+  margin-bottom: 8px;
+}
+
+.ui-mb-16 {
+  margin-bottom: 16px;
+}
+
+.ui-mb-24 {
+  margin-bottom: 24px;
+}
+
+.ui-text-center {
+  text-align: center;
+}
+
+.ui-w-full {
+  width: 100%;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+.sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  margin: -1px;
+  padding: 0;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  clip: rect(0, 0, 0, 0);
+
+  border: 0;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+  .ui-form-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ui-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ui-form-footer-left,
+  .ui-form-footer-right {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ui-input,
+  .ui-select {
+    height: 54px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .ui-form-group {
+    margin-bottom: 20px;
+  }
+
+  .ui-input,
+  .ui-select {
+    font-size: .95rem;
+  }
+
+  .ui-label {
+    font-size: .9rem;
+  }
+
+  .ui-checkbox-label {
+    font-size: .88rem;
+  }
+
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+
+  }
+
+}
+
+/* ==========================================
+   PRINT
+   ========================================== */
+
+@media print {
+
+  .ui-password-toggle,
+  .ui-spinner,
+  .ui-skeleton {
+    display: none !important;
+  }
+
+}
