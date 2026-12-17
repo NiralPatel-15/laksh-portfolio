@@ -171,7 +171,7 @@ Explore the deployed portfolio:
 Full-Stack Developer
 
 - GitHub: [@NiralPatel-15](https://github.com/NiralPatel-15)
-- Portfolio: [Visit Live Website](https://niral-portfolio-frrz.vercel.app)
+- Portfolio: [Visit Live Website](https://niral-portfolio-sigma.vercel.app/)
 
 ---
 
